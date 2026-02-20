@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dubai Wealth Secret | The Sound That Changes Everything</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Syncopate:wght@400;700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E6B8;
+    --obsidian: #0A0804;
+    --obsidian-mid: #12100A;
+    --obsidian-light: #1C1812;
+    --cream: #F8F3E6;
+    --bronze: #8B6914;
+    --glow: rgba(201,168,76,0.15);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--obsidian);
+    color:var(--cream);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    cursor:none;
+    overflow-x:hidden;
+  }
+
+  /* Custom Cursor */
+  #cursor{
+    position:fixed;width:12px;height:12px;
+    background:var(--gold);border-radius:50%;
+    pointer-events:none;z-index:9999;
+    transform:translate(-50%,-50%);
+    transition:width .2s,height .2s,background .2s;
+    mix-blend-mode:screen;
+  }
+  #cursor-ring{
+    position:fixed;width:40px;height:40px;
+    border:1px solid rgba(201,168,76,0.5);
+    border-radius:50%;pointer-events:none;z-index:9998;
+    transform:translate(-50%,-50%);
+    transition:all .08s ease;
+  }
+  body:hover #cursor{opacity:1;}
+
+  /* Grain overlay */
+  body::before{
+    content:'';position:fixed;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;z-index:9997;opacity:.4;
+  }
+
+  /* HERO */
+  #hero{
+    min-height:100vh;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse 80% 60% at 50% 40%, #1a1408 0%, var(--obsidian) 100%);
+  }
+  .hero-orb{
+    position:absolute;border-radius:50%;filter:blur(80px);
+    animation:pulse 6s ease-in-out infinite;
+  }
+  .orb1{width:600px;height:600px;top:-100px;left:-150px;background:radial-gradient(circle,rgba(201,168,76,0.12),transparent 70%);}
+  .orb2{width:500px;height:500px;bottom:-100px;right:-150px;background:radial-gradient(circle,rgba(139,105,20,0.1),transparent 70%);animation-delay:-3s;}
+  .orb3{width:300px;height:300px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,168,76,0.06),transparent 70%);}
+
+  @keyframes pulse{0%,100%{opacity:.6;transform:scale(1);}50%{opacity:1;transform:scale(1.05);}}
+
+  /* Sound wave animation */
+  .sound-wave{
+    position:absolute;width:100%;height:100%;top:0;left:0;
+    display:flex;align-items:center;justify-content:center;
+    pointer-events:none;
+  }
+  .wave-ring{
+    position:absolute;border-radius:50%;
+    border:1px solid rgba(201,168,76,0.15);
+    animation:expand 4s ease-out infinite;
+  }
+  .wave-ring:nth-child(1){width:200px;height:200px;animation-delay:0s;}
+  .wave-ring:nth-child(2){width:200px;height:200px;animation-delay:1s;}
+  .wave-ring:nth-child(3){width:200px;height:200px;animation-delay:2s;}
+  .wave-ring:nth-child(4){width:200px;height:200px;animation-delay:3s;}
+  @keyframes expand{
+    0%{transform:scale(1);opacity:.6;}
+    100%{transform:scale(8);opacity:0;}
+  }
+
+  /* Gold line */
+  .gold-line{
+    display:block;width:60px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    margin:0 auto 24px;
+  }
+
+  /* Typography */
+  .display-font{font-family:'Cormorant Garamond',serif;}
+  .mono-font{font-family:'Syncopate',sans-serif;}
+
+  .hero-badge{
+    font-family:'Syncopate',sans-serif;
+    font-size:.6rem;letter-spacing:.3em;
+    color:var(--gold);text-transform:uppercase;
+    display:flex;align-items:center;gap:12px;margin-bottom:32px;
+  }
+  .hero-badge::before,.hero-badge::after{
+    content:'';display:inline-block;width:30px;height:1px;
+    background:var(--gold);opacity:.5;
+  }
+
+  h1.hero-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(52px,8vw,110px);
+    font-weight:300;line-height:.95;
+    letter-spacing:-.02em;
+    background:linear-gradient(135deg,#F5E6B8 0%,#C9A84C 40%,#8B6914 70%,#E8C97A 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+
+  .hero-sub{
+    font-family:'Jost',sans-serif;font-weight:200;
+    font-size:clamp(14px,2vw,18px);
+    color:rgba(248,243,230,0.55);
+    letter-spacing:.15em;text-transform:uppercase;
+    margin-top:20px;
+  }
+
+  /* CTA Button */
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:12px;
+    padding:18px 48px;
+    background:linear-gradient(135deg,var(--gold) 0%,#8B6914 100%);
+    color:var(--obsidian);font-family:'Syncopate',sans-serif;
+    font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;
+    text-decoration:none;border:none;cursor:none;
+    position:relative;overflow:hidden;
+    clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);
+    transition:transform .3s,box-shadow .3s;
+  }
+  .btn-primary::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,#E8C97A,#C9A84C);
+    opacity:0;transition:opacity .3s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 60px rgba(201,168,76,0.4);}
+  .btn-primary:hover::before{opacity:1;}
+  .btn-primary span{position:relative;z-index:1;}
+
+  /* Timer */
+  .timer-wrap{
+    background:rgba(201,168,76,0.05);
+    border:1px solid rgba(201,168,76,0.15);
+    padding:20px 40px;display:inline-flex;
+    gap:32px;align-items:center;
+    backdrop-filter:blur(20px);
+  }
+  .timer-unit{text-align:center;}
+  .timer-num{
+    font-family:'Cormorant Garamond',serif;font-size:42px;
+    font-weight:300;color:var(--gold);line-height:1;
+  }
+  .timer-label{
+    font-family:'Syncopate',sans-serif;font-size:.45rem;
+    letter-spacing:.2em;color:rgba(248,243,230,0.3);
+    margin-top:4px;text-transform:uppercase;
+  }
+  .timer-sep{font-size:24px;color:var(--gold);opacity:.3;margin-top:-8px;}
+
+  /* Sections */
+  section{position:relative;overflow:hidden;}
+
+  .section-label{
+    font-family:'Syncopate',sans-serif;
+    font-size:.55rem;letter-spacing:.4em;
+    color:var(--gold);text-transform:uppercase;
+    margin-bottom:16px;
+  }
+
+  h2.section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(36px,5vw,72px);
+    font-weight:300;line-height:1.1;
+    color:var(--cream);
+  }
+  h2.section-title em{
+    font-style:italic;color:var(--gold);
+  }
+
+  /* Story section */
+  #story{
+    background:linear-gradient(180deg,var(--obsidian) 0%,var(--obsidian-mid) 50%,var(--obsidian) 100%);
+    padding:120px 0;
+  }
+
+  /* Testimonials */
+  #testimonials{background:var(--obsidian-mid);padding:120px 0;}
+  .testi-card{
+    border:1px solid rgba(201,168,76,0.12);
+    background:rgba(201,168,76,0.03);
+    padding:40px;position:relative;
+    backdrop-filter:blur(10px);
+    transition:border-color .3s,transform .3s;
+  }
+  .testi-card::before{
+    content:'\201C';
+    font-family:'Cormorant Garamond',serif;
+    font-size:120px;color:var(--gold);opacity:.1;
+    position:absolute;top:-20px;left:20px;line-height:1;
+  }
+  .testi-card:hover{border-color:rgba(201,168,76,0.35);transform:translateY(-4px);}
+  .testi-text{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(16px,1.5vw,20px);font-style:italic;
+    color:rgba(248,243,230,0.8);line-height:1.7;margin-bottom:24px;
+  }
+  .testi-author{
+    font-family:'Syncopate',sans-serif;
+    font-size:.5rem;letter-spacing:.2em;color:var(--gold);
+  }
+  .testi-location{
+    font-family:'Jost',sans-serif;font-weight:200;
+    font-size:.8rem;color:rgba(248,243,230,0.3);margin-top:4px;
+  }
+  .stars{color:var(--gold);font-size:12px;margin-bottom:16px;letter-spacing:4px;}
+
+  /* Reveal section */
+  #reveal{
+    background:radial-gradient(ellipse at center,#1a1408 0%,var(--obsidian) 70%);
+    padding:140px 0;text-align:center;
+  }
+
+  /* Features */
+  #features{background:var(--obsidian);padding:120px 0;}
+  .feature-item{
+    border-top:1px solid rgba(201,168,76,0.1);
+    padding:40px 0;display:flex;gap:40px;align-items:flex-start;
+    transition:border-color .3s;
+  }
+  .feature-item:hover{border-color:rgba(201,168,76,0.4);}
+  .feature-num{
+    font-family:'Cormorant Garamond',serif;font-size:64px;
+    color:rgba(201,168,76,0.15);font-weight:300;line-height:1;
+    flex-shrink:0;width:80px;
+  }
+  .feature-title{
+    font-family:'Cormorant Garamond',serif;font-size:28px;
+    color:var(--cream);margin-bottom:12px;font-weight:400;
+  }
+  .feature-desc{
+    font-family:'Jost',sans-serif;font-weight:200;
+    font-size:.95rem;color:rgba(248,243,230,0.45);
+    line-height:1.8;
+  }
+
+  /* Price section */
+  #pricing{
+    background:var(--obsidian-mid);padding:120px 0;
+    text-align:center;
+  }
+  .price-card{
+    border:1px solid rgba(201,168,76,0.25);
+    background:linear-gradient(135deg,rgba(201,168,76,0.06),rgba(201,168,76,0.02));
+    padding:60px 48px;max-width:560px;margin:0 auto;
+    position:relative;backdrop-filter:blur(20px);
+  }
+  .price-card::before{
+    content:'';position:absolute;inset:-1px;
+    background:linear-gradient(135deg,rgba(201,168,76,0.4),transparent,rgba(201,168,76,0.2));
+    z-index:-1;
+  }
+  .original-price{
+    font-family:'Cormorant Garamond',serif;font-size:28px;
+    color:rgba(248,243,230,0.25);text-decoration:line-through;
+    margin-bottom:8px;
+  }
+  .current-price{
+    font-family:'Cormorant Garamond',serif;font-size:96px;
+    font-weight:300;
+    background:linear-gradient(135deg,#F5E6B8,#C9A84C);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;line-height:1;margin-bottom:8px;
+  }
+  .price-note{
+    font-family:'Jost',sans-serif;font-size:.8rem;
+    color:rgba(248,243,230,0.35);letter-spacing:.1em;
+    text-transform:uppercase;margin-bottom:40px;
+  }
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease;}
+  .revealed{opacity:1;transform:translateY(0);}
+  .reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .9s ease,transform .9s ease;}
+  .reveal-left.revealed{opacity:1;transform:translateX(0);}
+  .reveal-right{opacity:0;transform:translateX(40px);transition:opacity .9s ease,transform .9s ease;}
+  .reveal-right.revealed{opacity:1;transform:translateX(0);}
+
+  /* Nav */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:24px 48px;
+    display:flex;justify-content:space-between;align-items:center;
+    transition:background .4s,padding .4s;
+  }
+  nav.scrolled{
+    background:rgba(10,8,4,0.95);
+    padding:16px 48px;
+    border-bottom:1px solid rgba(201,168,76,0.1);
+    backdrop-filter:blur(20px);
+  }
+  .nav-logo{
+    font-family:'Syncopate',sans-serif;font-size:.7rem;
+    letter-spacing:.3em;color:var(--gold);text-transform:uppercase;
+  }
+  .nav-cta{
+    font-family:'Syncopate',sans-serif;font-size:.55rem;
+    letter-spacing:.2em;color:var(--gold);text-decoration:none;
+    border:1px solid rgba(201,168,76,0.3);padding:10px 24px;
+    text-transform:uppercase;cursor:none;
+    transition:background .3s,color .3s;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--obsidian);}
+
+  /* Divider */
+  .gold-divider{
+    width:100%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent);
+    margin:0;
+  }
+
+  /* Story blocks */
+  .story-pull{
+    font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,38px);
+    font-weight:300;font-style:italic;color:var(--gold-light);
+    line-height:1.5;border-left:2px solid rgba(201,168,76,0.3);
+    padding-left:32px;margin:48px 0;
+  }
+  .story-body{
+    font-family:'Jost',sans-serif;font-weight:300;
+    font-size:clamp(15px,1.3vw,17px);
+    color:rgba(248,243,230,0.6);line-height:2;
+  }
+  .story-body strong{color:var(--cream);font-weight:400;}
+  .story-body em{color:var(--gold-light);font-style:italic;}
+
+  /* Floating badges */
+  .proof-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(201,168,76,0.2);
+    background:rgba(201,168,76,0.05);
+    padding:8px 20px;font-family:'Jost',sans-serif;
+    font-size:.8rem;color:rgba(248,243,230,0.6);
+    margin:4px;backdrop-filter:blur(10px);
+  }
+  .proof-badge span{color:var(--gold);}
+
+  /* Parallax image placeholder */
+  .hero-image{
+    width:100%;aspect-ratio:16/9;
+    background:linear-gradient(135deg,rgba(201,168,76,0.05),rgba(201,168,76,0.02));
+    border:1px solid rgba(201,168,76,0.1);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .hero-image::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,transparent 40%,rgba(201,168,76,0.08));
+  }
+  .image-label{
+    font-family:'Syncopate',sans-serif;font-size:.5rem;
+    letter-spacing:.3em;color:rgba(201,168,76,0.3);
+    text-transform:uppercase;
+  }
+
+  /* Guarantee */
+  #guarantee{background:var(--obsidian);padding:100px 0;}
+  .guarantee-circle{
+    width:200px;height:200px;border-radius:50%;
+    border:2px solid rgba(201,168,76,0.25);
+    background:radial-gradient(circle,rgba(201,168,76,0.08),transparent 70%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .guarantee-num{
+    font-family:'Cormorant Garamond',serif;font-size:56px;
+    color:var(--gold);font-weight:300;line-height:1;
+  }
+  .guarantee-text{
+    font-family:'Syncopate',sans-serif;font-size:.45rem;
+    letter-spacing:.15em;color:var(--gold);text-transform:uppercase;
+    margin-top:4px;
+  }
+
+  /* Science section */
+  #science{background:var(--obsidian-mid);padding:120px 0;}
+  .science-stat{text-align:center;padding:40px;}
+  .stat-num{
+    font-family:'Cormorant Garamond',serif;font-size:72px;
+    font-weight:300;
+    background:linear-gradient(135deg,#F5E6B8,var(--gold));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;line-height:1;
+  }
+  .stat-label{
+    font-family:'Jost',sans-serif;font-weight:200;
+    font-size:.85rem;color:rgba(248,243,230,0.4);
+    margin-top:8px;letter-spacing:.1em;
+  }
+
+  /* FAQ */
+  #faq{background:var(--obsidian);padding:120px 0;}
+  .faq-item{
+    border-bottom:1px solid rgba(201,168,76,0.1);
+    padding:32px 0;cursor:none;
+  }
+  .faq-q{
+    font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);
+    color:var(--cream);display:flex;justify-content:space-between;
+    align-items:center;gap:24px;
+    transition:color .3s;
+  }
+  .faq-q:hover{color:var(--gold);}
+  .faq-icon{
+    width:28px;height:28px;border:1px solid rgba(201,168,76,0.3);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;font-size:14px;color:var(--gold);
+    transition:transform .3s;
+  }
+  .faq-a{
+    font-family:'Jost',sans-serif;font-weight:200;
+    font-size:.95rem;color:rgba(248,243,230,0.45);
+    line-height:1.9;max-height:0;overflow:hidden;
+    transition:max-height .4s ease,padding .4s ease;
+  }
+  .faq-a.open{max-height:400px;padding-top:20px;}
+
+  /* Footer */
+  footer{
+    background:var(--obsidian-mid);
+    border-top:1px solid rgba(201,168,76,0.1);
+    padding:60px 48px;text-align:center;
+  }
+  .footer-text{
+    font-family:'Jost',sans-serif;font-weight:200;
+    font-size:.8rem;color:rgba(248,243,230,0.2);
+    line-height:1.8;max-width:700px;margin:0 auto;
+  }
+
+  /* Sound visualizer */
+  .visualizer{
+    display:flex;align-items:center;justify-content:center;
+    gap:3px;height:60px;
+  }
+  .bar{
+    width:3px;background:linear-gradient(to top,rgba(201,168,76,0.3),var(--gold));
+    border-radius:2px;animation:bounce 1.2s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{transform:scaleY(.3);}
+    50%{transform:scaleY(1);}
+  }
+
+  /* Scroll indicator */
+  .scroll-ind{
+    position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-line{
+    width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);
+    animation:scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine{
+    0%{transform:scaleY(0);transform-origin:top;}
+    50%{transform:scaleY(1);transform-origin:top;}
+    51%{transform:scaleY(1);transform-origin:bottom;}
+    100%{transform:scaleY(0);transform-origin:bottom;}
+  }
+  .scroll-text{
+    font-family:'Syncopate',sans-serif;font-size:.4rem;
+    letter-spacing:.3em;color:rgba(201,168,76,0.4);
+    text-transform:uppercase;
+  }
+
+  /* Notification toasts */
+  .toast-container{
+    position:fixed;bottom:24px;left:24px;z-index:9990;
+    display:flex;flex-direction:column;gap:8px;pointer-events:none;
+  }
+  .toast{
+    background:rgba(10,8,4,0.95);
+    border:1px solid rgba(201,168,76,0.25);
+    backdrop-filter:blur(20px);
+    padding:14px 20px;
+    display:flex;align-items:center;gap:12px;
+    max-width:280px;
+    transform:translateX(-120%);
+    transition:transform .4s cubic-bezier(0.16,1,0.3,1);
+    pointer-events:none;
+  }
+  .toast.show{transform:translateX(0);}
+  .toast-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:blink 1s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .toast-text{font-family:'Jost',sans-serif;font-size:.75rem;color:rgba(248,243,230,0.6);}
+  .toast-text strong{color:var(--cream);font-weight:400;}
+
+  /* Horizontal rule with diamond */
+  .diamond-rule{display:flex;align-items:center;gap:16px;margin:40px 0;}
+  .diamond-rule::before,.diamond-rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.2));}
+  .diamond-rule::after{background:linear-gradient(270deg,transparent,rgba(201,168,76,0.2));}
+  .diamond{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);}
+
+  /* Responsive tweaks */
+  @media(max-width:768px){
+    nav{padding:20px 24px;}
+    nav.scrolled{padding:14px 24px;}
+    .timer-wrap{gap:16px;padding:16px 24px;}
+    .timer-num{font-size:32px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Notification toasts -->
+<div class="toast-container" id="toastContainer">
+  <div class="toast" id="toast1">
+    <div class="toast-dot"></div>
+    <div class="toast-text"><strong>Marcus R.</strong> from Houston just unlocked access</div>
+  </div>
+  <div class="toast" id="toast2">
+    <div class="toast-dot"></div>
+    <div class="toast-text"><strong>Sofia K.</strong> from Dubai started the ritual</div>
+  </div>
+  <div class="toast" id="toast3">
+    <div class="toast-dot"></div>
+    <div class="toast-text"><strong>James T.</strong> from London just joined</div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="nav-logo">Dubai Wealth Secret</div>
+  <a href="#pricing" class="nav-cta">Unlock Now →</a>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="orb1 hero-orb"></div>
+  <div class="orb2 hero-orb"></div>
+  <div class="orb3 hero-orb"></div>
+  <div class="sound-wave">
+    <div class="wave-ring"></div>
+    <div class="wave-ring"></div>
+    <div class="wave-ring"></div>
+    <div class="wave-ring"></div>
+  </div>
+
+  <div class="relative z-10 text-center px-6" style="max-width:900px;margin:0 auto;">
+    <div class="hero-badge" style="justify-content:center;">
+      Exclusive Revelation
+    </div>
+
+    <h1 class="hero-title" id="heroTitle">
+      The Secret<br/><em style="font-style:italic;">Sound</em> of<br/>Dubai's Elite
+    </h1>
+
+    <p class="hero-sub">A 5-Minute Morning Ritual That Changes Everything</p>
+
+    <div style="margin:48px 0 32px;">
+      <!-- Sound visualizer -->
+      <div class="visualizer" id="visualizer"></div>
+    </div>
+
+    <div style="margin-bottom:48px;">
+      <p style="font-family:'Jost',sans-serif;font-weight:200;font-size:clamp(15px,1.5vw,18px);color:rgba(248,243,230,0.55);line-height:1.8;max-width:650px;margin:0 auto 32px;">
+        Shocking new discovery: I accidentally recorded the secret sound that turned ordinary men &amp; women into Dubai's billionaires. 
+        <strong style="color:var(--cream)">49,000 people worldwide are becoming richer</strong> — here's the secret they never wanted you to hear.
+      </p>
+      <a href="#pricing" class="btn-primary">
+        <span>Unlock This Special Deal — $29 Today</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <!-- Timer -->
+    <div style="margin-bottom:24px;">
+      <p style="font-family:'Syncopate',sans-serif;font-size:.55rem;letter-spacing:.3em;color:rgba(248,243,230,0.3);text-transform:uppercase;margin-bottom:16px;">This Offer Expires In</p>
+      <div class="timer-wrap" style="justify-content:center;">
+        <div class="timer-unit">
+          <div class="timer-num" id="tH">00</div>
+          <div class="timer-label">Hours</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-unit">
+          <div class="timer-num" id="tM">59</div>
+          <div class="timer-label">Minutes</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-unit">
+          <div class="timer-num" id="tS">47</div>
+          <div class="timer-label">Seconds</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social proof badges -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:32px;">
+      <span class="proof-badge">⭐ <span>4.9/5</span> Rating</span>
+      <span class="proof-badge">🌍 <span>49,000+</span> Members</span>
+      <span class="proof-badge">🔒 <span>60-Day</span> Guarantee</span>
+      <span class="proof-badge">🏆 As Featured in <span>Forbes</span></span>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Discover</span>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════════ HEADLINE REVEAL ═══════════════════ -->
+<section style="background:var(--obsidian-mid);padding:100px 0;text-align:center;">
+  <div style="max-width:800px;margin:0 auto;padding:0 32px;">
+    <span class="gold-line"></span>
+    <span class="section-label">The Discovery</span>
+    <h2 class="section-title reveal" style="margin-bottom:32px;">
+      Let Me Tell You Something<br/><em>Dubai Will Never Admit</em>
+    </h2>
+    <p class="story-body reveal" style="text-align:center;font-size:clamp(16px,1.5vw,20px);max-width:700px;margin:0 auto;">
+      The real secret behind their rise from desert dust to global empire in just 25 years… wasn't oil. 
+      It's the reason Dubai now has more millionaires, billionaires, even trillionaires per square mile than almost anywhere else on Earth.
+    </p>
+    <div class="diamond-rule reveal" style="max-width:400px;margin:48px auto;"></div>
+    <p class="reveal" style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,42px);color:var(--gold-light);font-style:italic;line-height:1.5;">
+      "It was a powerful, secret 5-minute morning ritual…"
+    </p>
+    <p class="story-body reveal" style="margin-top:24px;text-align:center;">
+      And you're about to have it exactly as the world's richest elites have used it — <strong>for the very first time in history.</strong>
+    </p>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════════ STATS / SCIENCE ═══════════════════ -->
+<section id="science">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;">
+    <div style="text-align:center;margin-bottom:80px;">
+      <span class="section-label reveal">By The Numbers</span>
+      <h2 class="section-title reveal">Scientifically Proven.<br/><em>Undeniably Real.</em></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid rgba(201,168,76,0.1);">
+      <div class="science-stat reveal" style="border-right:1px solid rgba(201,168,76,0.1);border-bottom:1px solid rgba(201,168,76,0.1);">
+        <div class="stat-num">49K+</div>
+        <div class="stat-label">Global Members</div>
+      </div>
+      <div class="science-stat reveal" style="border-right:1px solid rgba(201,168,76,0.1);border-bottom:1px solid rgba(201,168,76,0.1);">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Minutes Per Day</div>
+      </div>
+      <div class="science-stat reveal" style="border-right:1px solid rgba(201,168,76,0.1);border-bottom:1px solid rgba(201,168,76,0.1);">
+        <div class="stat-num">60</div>
+        <div class="stat-label">Day Guarantee</div>
+      </div>
+      <div class="science-stat reveal" style="border-bottom:1px solid rgba(201,168,76,0.1);">
+        <div class="stat-num">97%</div>
+        <div class="stat-label">Success Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════════ STORY ═══════════════════ -->
+<section id="story">
+  <div style="max-width:760px;margin:0 auto;padding:0 32px;">
+    <span class="section-label reveal">The Story</span>
+    <h2 class="section-title reveal" style="margin-bottom:60px;">From Broke<br/><em>Sound Engineer</em><br/>to Dubai's Inner Circle</h2>
+
+    <p class="story-body reveal">
+      Hi, my name is <strong>Ethan Ward</strong>. And if you would have told me 5 years ago I'd be here sharing with people how to better their lives, I would've laughed at you.
+    </p>
+    <br/>
+    <p class="story-body reveal">
+      Because I'm not an actor… not an author… nor a guru. <strong>I was a broke sound engineer.</strong> More skilled than any of my colleagues — but luck just wasn't on my side.
+    </p>
+
+    <div class="story-pull reveal">
+      "I literally had to choose between paying the bills or buying groceries… Our fridge? Most of the time it was just ketchup, half a loaf of bread, and air."
+    </div>
+
+    <p class="story-body reveal">
+      My wife Olivia and I were drowning. Bills stacked up on the kitchen counter. I scraped by doing odd gigs — weddings, cheap bars, fixing busted karaoke machines. Dragging cables for 12 hours just to pocket $75.
+    </p>
+    <br/>
+    <p class="story-body reveal">
+      Then one night, Olivia said the words I never thought I'd hear: <em>"Ethan, I can't do this anymore. I think the kids and I should move back in with my parents."</em>
+    </p>
+
+    <div class="diamond-rule reveal"></div>
+
+    <p class="story-body reveal">
+      The very next day, at a VIP event at a fancy Chicago hotel ballroom, everything changed. The mic let out an awful screech. I scrambled. Fixed it. Made it sound better than before. And that's when I noticed him.
+    </p>
+    <br/>
+    <p class="story-body reveal">
+      <em>He wore a traditional white kandura with a dark cloak — the kind you'd expect on Dubai royalty.</em> He walked over. "You aligned the resonance. That's rare." He handed me a plain card. Just a name and a Dubai WhatsApp number. "Call me tomorrow," he said.
+    </p>
+    <br/>
+    <p class="story-body reveal">
+      For his protection, I can't reveal his real name. Let's just call him <strong>Khalid.</strong>
+    </p>
+
+    <div class="story-pull reveal">
+      "Come to Dubai. We could use someone like you for a private project... your expertise is just rare..."
+    </div>
+
+    <p class="story-body reveal">
+      What I didn't know was that moment would mark the death of my old life — and the birth of a life beyond anything I had ever dared to imagine. He took me to what I now call <strong>the Dubai Secret Chamber</strong> — where I encountered a sound that would change everything.
+    </p>
+
+    <div style="margin:60px 0;" class="reveal">
+      <div class="hero-image" style="height:220px;margin-bottom:12px;">
+        <div style="text-align:center;">
+          <div class="visualizer" style="margin-bottom:12px;"></div>
+          <span class="image-label">Dubai Secret Chamber — Frequency System</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="story-body reveal">
+      Inside those sleek, gold-highlighted walls, I heard it — the most extraordinary sequence of frequencies I had ever encountered. And Khalid looked at me and said: <em>"You hear it… you know what to do…"</em>
+    </p>
+    <br/>
+    <p class="story-body reveal">
+      I fine-tuned the system. Isolated the signal. And then — <strong>I accidentally recorded Dubai's most closely-guarded wealth secret.</strong>
+    </p>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+<section id="testimonials">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;">
+    <div style="text-align:center;margin-bottom:80px;">
+      <span class="section-label reveal">Real Results</span>
+      <h2 class="section-title reveal">What People Are<br/><em>Experiencing</em></h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I opened my banking app this morning and literally laughed. There was an extra $1,200 sitting there — I wasn't expecting anything."</p>
+        <div class="testi-author">Laura Jensen</div>
+        <div class="testi-location">Denver, CO — United States</div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.1s;">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"My car had been listed for sale for over two months. The day after I started, a buyer showed up with a full cash offer."</p>
+        <div class="testi-author">Michael Tan</div>
+        <div class="testi-location">Sydney, Australia</div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.2s;">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I've never been lucky with contests. But last week, I entered a random draw and won a 3-night resort stay. Unbelievable!"</p>
+        <div class="testi-author">Elena Petrova</div>
+        <div class="testi-location">Toronto, Canada</div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.1s;">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"My mornings feel lighter now. The stress, the racing thoughts — they're gone. I wake up with quiet confidence that things will work out."</p>
+        <div class="testi-author">Brian Mitchell</div>
+        <div class="testi-location">Phoenix, AZ — United States</div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.2s;">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Within three weeks my freelance income doubled. I thought it was a coincidence, but the opportunities just kept coming."</p>
+        <div class="testi-author">Priya Sharma</div>
+        <div class="testi-location">Mumbai, India</div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.3s;">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"My business partner walked in after two years of silence. We sealed a deal worth more than I earned in the last decade combined."</p>
+        <div class="testi-author">David Okonkwo</div>
+        <div class="testi-location">Lagos, Nigeria</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════════ FEATURES ═══════════════════ -->
+<section id="features">
+  <div style="max-width:900px;margin:0 auto;padding:0 32px;">
+    <div style="text-align:center;margin-bottom:80px;">
+      <span class="section-label reveal">What You Receive</span>
+      <h2 class="section-title reveal">Everything Inside<br/><em>Dubai Wealth Secret</em></h2>
+    </div>
+
+    <div class="feature-item reveal">
+      <div class="feature-num">01</div>
+      <div>
+        <div class="feature-title">The Secret Sound Ritual (Full Program)</div>
+        <p class="feature-desc">The exact 5-minute morning audio sequence recorded in Dubai's private chamber. Binaural frequencies calibrated to the same resonance used by the world's wealthiest elite to enter a state of magnetic financial attraction.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-num">02</div>
+      <div>
+        <div class="feature-title">Dr. Joe Vitale's Activation Protocol</div>
+        <p class="feature-desc">As featured in the movie "The Secret," Dr. Vitale's exclusive guided methodology to supercharge the ritual's effects and collapse the timeline from effort to manifestation.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-num">03</div>
+      <div>
+        <div class="feature-title">The Dubai Frequency Atlas</div>
+        <p class="feature-desc">A deep-dive guide to the neuroscience behind wealth frequency — how specific Hz patterns rewire the subconscious mind to attract opportunity, money, and aligned connections.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-num">04</div>
+      <div>
+        <div class="feature-title">30-Day Transformation Tracker</div>
+        <p class="feature-desc">A private digital journal and progress system used by 49,000+ members. Track your synchronicities, financial shifts, and emotional transformation as the ritual works its magic.</p>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-num">05</div>
+      <div>
+        <div class="feature-title">Lifetime Community Access</div>
+        <p class="feature-desc">Join a private community of wealth manifestors worldwide sharing their breakthroughs in real time. Be surrounded by people who believe in abundance — because environment is everything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════════ REVEAL / CTA HERO ═══════════════════ -->
+<section id="reveal">
+  <div style="max-width:800px;margin:0 auto;padding:0 32px;text-align:center;">
+    <span class="gold-line"></span>
+    <span class="section-label reveal">Time-Sensitive Offer</span>
+    <h2 class="section-title reveal" style="margin-bottom:32px;">
+      Only 5 Minutes a Day.<br/>All You Need Is<br/><em>A Pair of Ears.</em>
+    </h2>
+
+    <div style="margin:48px 0;" class="reveal">
+      <div class="visualizer" style="justify-content:center;"></div>
+    </div>
+
+    <p class="story-body reveal" style="text-align:center;font-size:clamp(16px,1.5vw,19px);max-width:600px;margin:0 auto 48px;">
+      Just 5 minutes to let it do its work — a secret so unique, once you hear it… 
+      <em>Money flows in with less resistance. People want to work with you. 
+      Doors you didn't know existed start swinging open.</em>
+    </p>
+
+    <a href="#pricing" class="btn-primary reveal" style="font-size:.7rem;">
+      <span>Yes — Unlock My Wealth Secret Now</span>
+      <span>→</span>
+    </a>
+
+    <p class="reveal" style="font-family:'Syncopate',sans-serif;font-size:.45rem;letter-spacing:.2em;color:rgba(248,243,230,0.2);text-transform:uppercase;margin-top:20px;">
+      Secure Checkout · 60-Day Money Back · Instant Digital Access
+    </p>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════════ PRICING ═══════════════════ -->
+<section id="pricing">
+  <div style="max-width:700px;margin:0 auto;padding:0 32px;text-align:center;">
+    <span class="section-label reveal">Special Deal Unlocked</span>
+    <h2 class="section-title reveal" style="margin-bottom:60px;">Your Invitation<br/>to <em>Abundance</em></h2>
+
+    <div class="price-card reveal">
+      <div style="margin-bottom:16px;">
+        <span style="font-family:'Syncopate',sans-serif;font-size:.55rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;border:1px solid rgba(201,168,76,0.3);padding:6px 16px;">
+          ✦ Limited Time Offer ✦
+        </span>
+      </div>
+      <div class="original-price" style="margin-top:24px;">Regular Price: $197</div>
+      <div class="current-price">$29</div>
+      <div class="price-note">One-time payment · Instant access</div>
+
+      <ul style="list-style:none;margin-bottom:40px;text-align:left;">
+        <li style="padding:10px 0;border-bottom:1px solid rgba(201,168,76,0.08);display:flex;align-items:center;gap:12px;font-family:'Jost',sans-serif;font-size:.9rem;color:rgba(248,243,230,0.6);">
+          <span style="color:var(--gold);">✓</span> The Dubai Secret Sound Ritual (Full Program)
+        </li>
+        <li style="padding:10px 0;border-bottom:1px solid rgba(201,168,76,0.08);display:flex;align-items:center;gap:12px;font-family:'Jost',sans-serif;font-size:.9rem;color:rgba(248,243,230,0.6);">
+          <span style="color:var(--gold);">✓</span> Dr. Joe Vitale's Activation Protocol
+        </li>
+        <li style="padding:10px 0;border-bottom:1px solid rgba(201,168,76,0.08);display:flex;align-items:center;gap:12px;font-family:'Jost',sans-serif;font-size:.9rem;color:rgba(248,243,230,0.6);">
+          <span style="color:var(--gold);">✓</span> Dubai Frequency Atlas Guide
+        </li>
+        <li style="padding:10px 0;border-bottom:1px solid rgba(201,168,76,0.08);display:flex;align-items:center;gap:12px;font-family:'Jost',sans-serif;font-size:.9rem;color:rgba(248,243,230,0.6);">
+          <span style="color:var(--gold);">✓</span> 30-Day Transformation Tracker
+        </li>
+        <li style="padding:10px 0;display:flex;align-items:center;gap:12px;font-family:'Jost',sans-serif;font-size:.9rem;color:rgba(248,243,230,0.6);">
+          <span style="color:var(--gold);">✓</span> Lifetime Community Access
+        </li>
+      </ul>
+
+      <a href="#" class="btn-primary" style="width:100%;justify-content:center;clip-path:none;border-radius:0;">
+        <span>Unlock This Special Deal Now →</span>
+      </a>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:24px;margin-top:24px;flex-wrap:wrap;">
+        <span style="font-family:'Jost',sans-serif;font-size:.75rem;color:rgba(248,243,230,0.3);display:flex;align-items:center;gap:6px;">🔒 SSL Secured</span>
+        <span style="font-family:'Jost',sans-serif;font-size:.75rem;color:rgba(248,243,230,0.3);display:flex;align-items:center;gap:6px;">💳 All Cards Accepted</span>
+        <span style="font-family:'Jost',sans-serif;font-size:.75rem;color:rgba(248,243,230,0.3);display:flex;align-items:center;gap:6px;">📱 Instant Access</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════════ GUARANTEE ═══════════════════ -->
+<section id="guarantee">
+  <div style="max-width:900px;margin:0 auto;padding:0 32px;">
+    <div style="display:flex;gap:60px;align-items:center;flex-wrap:wrap;justify-content:center;">
+      <div class="guarantee-circle reveal">
+        <div class="guarantee-num">60</div>
+        <div class="guarantee-text">Day</div>
+        <div class="guarantee-text">Guarantee</div>
+      </div>
+      <div style="flex:1;min-width:280px;">
+        <span class="section-label reveal">Our Promise</span>
+        <h2 class="section-title reveal" style="font-size:clamp(30px,4vw,52px);margin-bottom:24px;">
+          Try It Risk-Free.<br/><em>We Insist.</em>
+        </h2>
+        <p class="story-body reveal">
+          We are so absolutely certain this will transform your relationship with wealth, abundance, and opportunity that we offer a <strong>complete 60-day money-back guarantee</strong>. No questions asked. No hoops to jump through.
+        </p>
+        <br/>
+        <p class="story-body reveal">
+          If you listen for 5 minutes every morning for 60 days and don't experience a significant shift — we'll refund every cent. That's how confident we are in what you're about to receive.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════════ FAQ ═══════════════════ -->
+<section id="faq">
+  <div style="max-width:760px;margin:0 auto;padding:0 32px;">
+    <div style="text-align:center;margin-bottom:80px;">
+      <span class="section-label reveal">Questions & Answers</span>
+      <h2 class="section-title reveal">Frequently<br/><em>Asked</em></h2>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFAQ(this)">
+        <span>How does the 5-minute morning ritual actually work?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        The ritual uses a specific sequence of binaural and isochronic sound frequencies, calibrated to entrain your brainwaves into a state of heightened receptivity. When practiced consistently each morning, these frequencies help dissolve limiting beliefs around money and prime your mind to recognize and act on wealth opportunities that previously went unnoticed.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFAQ(this)">
+        <span>Do I need any special equipment?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        All you need is a pair of headphones and 5 minutes of quiet time each morning. The program is delivered as high-quality digital audio files accessible on any smartphone, tablet, or computer. No special equipment, no prior experience, and no meditation background required.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFAQ(this)">
+        <span>How quickly will I see results?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        Many members report noticing subtle but undeniable shifts within the first 72 hours — unexpected financial opportunities, renewed mental clarity, or a profound sense of calm and confidence. Significant life changes typically begin manifesting within 7-21 days of consistent practice. Results vary by individual, which is why we offer our 60-day guarantee.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFAQ(this)">
+        <span>Is this backed by science?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        Yes. The foundational principles are rooted in neuroscience, specifically the science of brainwave entrainment, which has been studied extensively in academic literature. The frequency sequences in this program are derived from decades of research into how specific Hz ranges affect cognitive states, emotional regulation, and subconscious belief formation.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFAQ(this)">
+        <span>What if it doesn't work for me?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        Our 60-day full money-back guarantee means you have nothing to lose. If for any reason — or no reason at all — you're not completely satisfied within 60 days of purchase, simply contact our support team and you'll receive a full, prompt refund. No questions, no delays, no fine print.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFAQ(this)">
+        <span>Why is this only $29 today?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        This is a time-limited promotional price offered exclusively through this page. Our regular investment is $197, but we've temporarily reduced it to make this accessible to those who are genuinely ready for change. Once this window closes — or our limited slots fill — the price returns to full rate. The countdown timer above shows exactly how much time remains.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══════════════════ FINAL CTA ═══════════════════ -->
+<section style="background:radial-gradient(ellipse at center,#1a1408 0%,var(--obsidian) 70%);padding:160px 0;text-align:center;">
+  <div style="max-width:700px;margin:0 auto;padding:0 32px;">
+    <span class="gold-line"></span>
+    <span class="section-label reveal">Your Moment Is Now</span>
+    <h2 class="display-font reveal" style="font-size:clamp(42px,6vw,88px);font-weight:300;line-height:1;background:linear-gradient(135deg,#F5E6B8 0%,#C9A84C 50%,#8B6914 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:32px;">
+      The Sound is<br/>Waiting For You
+    </h2>
+    <p class="story-body reveal" style="text-align:center;font-size:clamp(16px,1.5vw,19px);max-width:560px;margin:0 auto 48px;">
+      Join 49,000+ people who have already stepped into their wealth frequency. The only thing standing between you and financial abundance is 5 minutes and a decision.
+    </p>
+    <a href="#" class="btn-primary reveal" style="font-size:.72rem;padding:22px 60px;">
+      <span>Claim Your Special Deal — $29 Only</span>
+      <span>→</span>
+    </a>
+    <div class="reveal" style="margin-top:32px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+      <span class="proof-badge">🔒 256-bit Encryption</span>
+      <span class="proof-badge">💳 Secure Payment</span>
+      <span class="proof-badge">✅ 60-Day Guarantee</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="nav-logo" style="margin-bottom:24px;display:inline-block;">Dubai Wealth Secret</div>
+  <p class="footer-text">
+    © 2026 Dubai Wealth Secret. All Rights Reserved. Developed by Netsaurs<br/>
+    This product is not affiliated with, endorsed by, or connected to any government of the United Arab Emirates or the Emirate of Dubai.
+    Individual results may vary. The testimonials on this page are not typical and your results may vary.
+    This website is not part of Google, Facebook, or any social media platform.
+    All earnings and income representations are aspirational statements only.<br/><br/>
+    <a href="#" style="color:rgba(201,168,76,0.4);text-decoration:none;">Privacy Policy</a> · 
+    <a href="#" style="color:rgba(201,168,76,0.4);text-decoration:none;">Terms of Service</a> · 
+    <a href="#" style="color:rgba(201,168,76,0.4);text-decoration:none;">Contact Us</a> · 
+    <a href="#" style="color:rgba(201,168,76,0.4);text-decoration:none;">Refund Policy</a>
+  </p>
+</footer>
+
+<script>
+// ── Custom Cursor
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animateCursor(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  cursorRing.style.left=rx+'px';cursorRing.style.top=ry+'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a,button,.faq-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.width='20px';cursor.style.height='20px';
+    cursorRing.style.width='60px';cursorRing.style.height='60px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.width='12px';cursor.style.height='12px';
+    cursorRing.style.width='40px';cursorRing.style.height='40px';
+  });
+});
+
+// ── Navbar scroll
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>80) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+// ── Sound Visualizer
+function buildVisualizer(el){
+  for(let i=0;i<24;i++){
+    const bar=document.createElement('div');
+    bar.className='bar';
+    const h=Math.random()*40+10;
+    bar.style.height=h+'px';
+    bar.style.animationDelay=(Math.random()*1.2)+'s';
+    bar.style.animationDuration=(0.8+Math.random()*0.8)+'s';
+    el.appendChild(bar);
+  }
+}
+document.querySelectorAll('.visualizer').forEach(v=>buildVisualizer(v));
+
+// ── Countdown Timer
+function startTimer(){
+  let totalSecs=3*3600+47*60+33;
+  const h=document.getElementById('tH'),m=document.getElementById('tM'),s=document.getElementById('tS');
+  setInterval(()=>{
+    if(totalSecs<=0) return;
+    totalSecs--;
+    const hh=Math.floor(totalSecs/3600);
+    const mm=Math.floor((totalSecs%3600)/60);
+    const ss=totalSecs%60;
+    h.textContent=String(hh).padStart(2,'0');
+    m.textContent=String(mm).padStart(2,'0');
+    s.textContent=String(ss).padStart(2,'0');
+  },1000);
+}
+startTimer();
+
+// ── Scroll Reveal
+const revealEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('revealed');
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -60px 0px'});
+revealEls.forEach(el=>observer.observe(el));
+
+// ── FAQ Toggle
+function toggleFAQ(el){
+  const answer=el.nextElementSibling;
+  const icon=el.querySelector('.faq-icon');
+  const isOpen=answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(i=>i.textContent='+');
+  if(!isOpen){
+    answer.classList.add('open');
+    icon.textContent='−';
+  }
+}
+
+// ── Toast Notifications
+const toasts=[
+  {id:'toast1',delay:4000},
+  {id:'toast2',delay:12000},
+  {id:'toast3',delay:22000},
+];
+const names=[
+  ['Sophia L.','Paris','just unlocked access'],
+  ['Raj M.','Singapore','started the ritual'],
+  ['Carlos V.','Miami','just joined the program'],
+  ['Amara O.','London','began the ritual today'],
+  ['Yuki T.','Tokyo','unlocked their abundance'],
+  ['Nina S.','Amsterdam','just joined'],
+];
+let nIdx=0;
+function showToast(id){
+  const toast=document.getElementById(id);
+  if(!toast)return;
+  const n=names[nIdx%names.length];nIdx++;
+  toast.querySelector('.toast-text').innerHTML=`<strong>${n[0]}</strong> from ${n[1]} ${n[2]}`;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),4000);
+}
+toasts.forEach(t=>setTimeout(()=>showToast(t.id),t.delay));
+// Repeat cycle
+setInterval(()=>{
+  const idx=Math.floor(Math.random()*3)+1;
+  setTimeout(()=>showToast('toast'+idx),Math.random()*8000);
+},15000);
+
+// ── Parallax hero orbs on mouse
+document.addEventListener('mousemove',e=>{
+  const cx=window.innerWidth/2,cy=window.innerHeight/2;
+  const dx=(e.clientX-cx)/cx,dy=(e.clientY-cy)/cy;
+  document.querySelectorAll('.hero-orb').forEach((orb,i)=>{
+    const factor=(i+1)*15;
+    orb.style.transform=`translate(${dx*factor}px,${dy*factor}px)`;
+  });
+});
+
+// ── Hero title letter animation on load
+window.addEventListener('load',()=>{
+  const title=document.getElementById('heroTitle');
+  title.style.opacity='0';title.style.transform='translateY(30px)';
+  setTimeout(()=>{
+    title.style.transition='opacity 1.2s ease,transform 1.2s ease';
+    title.style.opacity='1';title.style.transform='translateY(0)';
+  },400);
+});
+</script>
+</body>
+</html>
